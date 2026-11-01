@@ -19,10 +19,10 @@ Most apps follow the system proxy automatically. For apps that don't, set their 
 
 | Protocol | Address | Port |
 |---|---|---|
-| SOCKS5 | `127.0.0.1` | `10802` |
-| HTTP | `127.0.0.1` | `10803` |
+| SOCKS5 | `127.0.0.1` | `10812` |
+| HTTP | `127.0.0.1` | `10813` |
 
-> These ports deliberately differ from Clash Mini's `10801` so both clients can coexist. See [Relationship with Clash Mini](Relationship-with-Clash-Mini).
+> These ports deliberately differ from Clash Mini's `10801` / `10802` / `10803` so both clients can coexist. See [Relationship with Clash Mini](Relationship-with-Clash-Mini) for the full port map.
 
 ## Mini-Monitoring Mode
 

@@ -22,7 +22,7 @@ Clash Win replaces Clash Mini's web frontend layer with a hand-written native st
 │  delay manager, auto-select, profile timer  │
 │  enhance pipeline (subscription → config)   │
 ├─────────────────────────────────────────────┤
-│  Lifecycle: sidecar + clash-verge-service,  │
+│  Lifecycle: sidecar + clash_verge_service,  │
 │  monitor guard, port guard, graceful exit   │
 └─────────────────────────────────────────────┘
 ```

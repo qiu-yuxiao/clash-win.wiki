@@ -16,10 +16,13 @@ Clash Win is explicitly designed to run alongside Clash Mini on one Windows mach
 
 | Resource | Clash Mini | Clash Win |
 |---|---|---|
-| SOCKS/HTTP proxy | `10801` | `10802` / `10803` |
-| Single-instance port | `33335` (release) | staggered from Mini |
-| Controller port | 9098 | 9098 with automatic conflict relocation |
-| Core service | `clash-verge-service` | **shared** (same service, no double install) |
+| Mixed proxy | `10801` | `10811` |
+| SOCKS proxy | `10802` | `10812` |
+| HTTP proxy | `10803` | `10813` |
+| HTTP guard | — | `10814` |
+| External controller | `9098` | `9108` |
+| Single-instance / PAC | `33335` (Release) / `33336` (Dev) | `33337` |
+| Core service | `clash_verge_service` | **shared** (same service, no double install) |
 | Data directory | Mini's home | separate home |
 
 **The one rule**: do not enable **TUN mode** or **system proxy** on both clients simultaneously — keep exactly one active proxy path.
