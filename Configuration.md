@@ -1,33 +1,51 @@
-# Configuration · 配置指南
+# Configuration · 功能与配置指南
 
-All settings live in the **Settings Drawer** — click the gear icon in the title bar. The drawer has five cards.
+点击主窗口右上角的 **[齿轮]** 按钮即可展开 **设置抽屉（Settings Drawer）**。在窄窗口（`≤ 285 DIP`）下抽屉呈单列紧凑卡片布局；将窗口拉宽或最大化后，右侧会自动并排展开 **路径控制（Path Control）** 实时连接面板，并在窗口高度充足时于底部显示快捷语言与六皮肤切换栏。
 
-## Takeover (接管模式)
-Choose how traffic is captured:
-* **System Proxy** — standard proxy for browsers and well-behaved apps.
-* **TUN Mode** — virtual network adapter that captures *all* traffic (games, terminals, apps that ignore proxy settings). Heavier; enable only when needed.
-* The mode switch restarts the core automatically; a failed switch safely rolls back to the previous mode.
+---
 
-## Routing (路由)
-* Rule / Fallback settings and clash_mode selection.
-* **Right-click routing** (maximized window): right-click any domain in the connection list to force Direct / Proxy / Reject with highest priority.
+## 1. 订阅与机场配置（Subscriptions）
 
-## Basic (基础)
-* **Allow LAN** and **IPv6** toggles.
-* Mixed/SOCKS/HTTP port configuration (validated 1024–65535).
+* 支持远程 URL 订阅导入（自动识别机场流量用量与到期时间）与单节点/多节点 URI 批量粘贴导入，同时支持 `clash://` 深链唤起导入。
+* 右键已导入的订阅条目可更新、重命名、编辑本地规则/脚本、复制订阅链接或在系统编辑器中查看配置文件。
+* 支持定时后台静默更新订阅；切换订阅后会自动触发测速并择优激活最快节点。
 
-## Theme (主题)
-* **Six skins**, each with light and dark variants, plus a **Depth** and **Vibrancy** slider pair — identical visual system to Clash Mini's 3D bevel style, rendered natively in Direct2D.
-* Preferences persist across restarts.
+---
 
-## Language (语言)
-* 13+ UI languages, hot-switchable, fallback to 简体中文.
+## 2. 节点过滤与智能自动择优（Filtered Auto-Switch）
 
-## Subscriptions
-* Import from URL or local file; auto-update on schedule (default every 1440 minutes) with retry on failure.
-* Reorder, rename, and switch profiles from the drawer; switching triggers a silent speed test.
+* **所见即所选**：在主界面搜索框输入关键字（如 `日本`、`香港`、`IEPL`）后，过滤词会按订阅持久化记忆；点击 **⚡（批量测速）** 或触发防抖自动择优时，测速与自动切换**严格限定在当前过滤后的可见节点子集内**，精准规避锁区或高延迟地区。
+* **宽窗三列卡片墙**：当窗口内容宽度大于 `285 DIP` 时，节点列表自动从单列切换为三列立体卡片网格，一屏浏览三倍节点。
+* **双频断流自愈探针**：后台每 15～25 秒按需通过直连公网 IP `TCP:53`（及 DNS 兜底）探测当前活跃链路健康度，结合 60 秒新鲜度门控避免拨测风暴；一旦检测到节点断流或超时，自动无感切换至最优候选节点。
 
-## Tray & Lightweight Mode
-* Tray icon shows three states; double-click to restore.
-* **Lightweight mode** unloads the UI when idle to keep memory at its minimum.
-* Deep links: `clash://` URLs can import subscriptions directly.
+---
+
+## 3. 流量接管与分流方式（Takeover & Routing）
+
+* **流量接管模式**：
+  * **手动模式**：仅监听本地代理端口（`10801` / `10802` / `10803`），不改写 Windows 系统代理注册表。
+  * **系统代理（推荐默认）**：自动配置并守护 Windows WinINET 系统代理，浏览器与主流桌面应用即开即用。
+  * **TUN 模式**：通过 `clash_verge_service` 系统服务创建虚拟网卡接管全局流量。若系统服务尚未安装或指向另一客户端，切换时会弹出确认提示并在 UAC 授权后自动完成服务配置；切换失败会自动安全回弹并保留原网络状态。
+* **代理方式与右键快捷路由**：
+  * 支持 **全局代理**、**GFWList（规则分流）** 与 **添加网址** 快捷切换。
+  * **专家级右键路由**：在宽窗右侧「路径控制」面板中，右键点击任意实时或历史连接目标，即可一键将该域名设为最高优先级的 **直连（Direct）**、**代理（Proxy）** 或 **封锁（Reject）**。
+
+---
+
+## 4. 基础设置、六套主题皮肤与多语言
+
+* **基础设置**：提供 **开机自启**（直读并同步 Windows 注册表 `Run` 与任务管理器 `StartupApproved\Run` 真实状态）、**静默启动**、**Allow LAN（局域网共享）**、**Allow IPv6** 四个滑块开关，以及 **Mixed Port** 端口自定义（`1024–65535`）。
+* **六套主题皮肤 × 双因子滑块**：
+  * 内置 `Trump-3D (Retro-3D)`、`Original`、`Modern`、`Frosted`、`Cyberpunk`、`Monochrome` 六套风格迥异的皮肤，支持 **系统 / 浅色 / 深色** 三态切换。
+  * 每套皮肤均配有专属语义的双调节滑块（如 `Depth / Vibrancy`、`Radius / Accent`、`Roundness / Shadow`、`Blur / Opacity`、`Neon / Contrast`、`Radius / Border`），调节结果按皮肤独立持久化保存。
+* **13 国界面语言**：内置简体中文、繁体中文、English、日本語、한국어、Русский 等 13 套语言包，支持免重启即时热切换。
+* **系统调试运行日志**：点击主题卡片底部的「系统调试运行日志」可实时查看客户端日志与 `win-mihomo` 内核流式日志。
+
+---
+
+## 5. 托盘驻留、轻量化模式与防杀守护
+
+* **真正零渲染轻量化驻留**：点击右上角关闭按钮进入系统托盘后，窗口与 Direct2D 渲染表面完全休眠（0 FPS 零 GPU/CPU 重绘开销），仅保留极小工作集内存维持代理转发与后台自愈。
+* **双重后台防清理守护**：
+  1. **1×1 屏幕外哨兵窗口对**：防止第三方电脑管家或系统内存清理工具将无可见窗口的托盘进程误判为僵尸后台强杀。
+  2. **`--guardian` 超轻量伴生看门狗（`~1 MB`）**：主进程启动时自动拉起纯事件阻塞等待的伴生守护进程；若主进程被外部意外终止，看门狗在毫秒级拉起 `--guardian-respawn` 实例并无感重挂仍在运行的 `win-mihomo.exe` 内核，**全程不断流、不闪窗**（用户正常从托盘退出时会投递退出信令，两侧干净同步退出）。

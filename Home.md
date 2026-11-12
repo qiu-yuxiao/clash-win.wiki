@@ -1,31 +1,31 @@
 # Welcome to the Clash Win Wiki
 
-**Clash Win** is the **Windows-native C++ rewrite of [Clash Mini](https://github.com/qiu-yuxiao/clash-mini)** — same minimalist, zero-config philosophy and 3D skeuomorphic look, rebuilt from the ground up on pure Win32 + Direct2D with modern C++20. No Chromium, no WebView2, no JavaScript runtime.
+**Clash Win** 是 **Clash Mini**（当前已 1:1 同步至 **v3.2.5**）的像素级完美纯原生 Windows 克隆版本 —— 全仓纯 AI 构建、无一行人工手写代码，采用现代 **C++20 + Win32 API + Direct2D / DirectWrite** 打造，除编程语言与名称外与 Clash Mini 完全一致。
 
-> **宗旨**：极简，零门槛，开箱即用 —— 与 Clash Mini 完全一致，只是更轻、更快、更原生。
+> **核心定位**：极简、零门槛、开箱即用；零 Chromium / WebView2 依赖，可与 Clash Mini 同机安装共处，但不可同时运行。
 
-Current version line: **v0.1.0** (independent from Clash Mini's 3.x numbering).
-
----
-
-## Why Clash Win?
-
-| | Clash Mini (Tauri/WebView2) | Clash Win (native C++) |
-|---|---|---|
-| UI engine | WebView2 (Chromium) | Direct2D / DirectWrite |
-| Runtime memory | ~80 MB+ | **~15–25 MB** |
-| Cold startup | JS/web warm-up | **Sub-150 ms** |
-| Feature set | Baseline | 1:1 aligned |
-
-Clash Win keeps every user-visible workflow of Clash Mini — subscription import, auto node switching, rule updates, mini traffic monitor, six skins, right-click routing — while replacing the entire web layer with hand-written native rendering.
+当前稳定版本线：**v0.2.9**（独立于 Clash Mini 的 `3.x` 版本号演进）。
 
 ---
 
-## Wiki Navigation
+## 核心对比（Clash Mini vs. Clash Win）
 
-1. **[Installation · 安装与首次使用](Installation)**
-2. **[Configuration · 配置指南](Configuration)**
-3. **[FAQ · 常见问题](FAQ)**
-4. **[Architecture · 技术架构](Architecture)**
-5. **[Relationship with Clash Mini · 与 Clash Mini 的关系](Relationship-with-Clash-Mini)**
-6. **[Developer Guide · 开发者手册](Developer-Guide)**
+| 维度 | Clash Mini | Clash Win |
+| :--- | :--- | :--- |
+| **UI 与宿主栈** | Tauri 2 + Rust + React / MUI (WebView2) | **纯 C++20 + Win32 + Direct2D / DirectWrite** |
+| **浏览器引擎** | Edge WebView2 (Chromium) | **零浏览器引擎（0 MB WebView）** |
+| **代码形态** | 上游参考真源（已同步至 **v3.2.5**） | **100% 纯 AI 生成，无一行人工代码** |
+| **功能与视觉** | 基准版本 | **像素级与语义级 1:1 对齐** |
+| **轻量化待机** | 销毁 WebView 释放内存 | **真正零 D2D 渲染驻留 + `--guardian` 伴生看门狗** |
+| **同机关系** | 独立配置目录 | **「借用与归还」：可同机共处，不可同时运行** |
+
+---
+
+## Wiki 导航目录
+
+1. **[Installation · 下载、安装与快速上手](Installation)** — 安装包（NSIS）与便携包（Portable）选型、SHA256 校验、30 秒导入订阅与代理端口（`10801`）。
+2. **[Configuration · 功能与配置指南](Configuration)** — 流量接管（系统代理 / TUN）、过滤子集自动测速择优、六套皮肤双因子调节、右键快捷路由与轻量化守护。
+3. **[FAQ · 常见问题解答](FAQ)** — SmartScreen 提示说明、与 Clash Mini 切换、TUN 服务授权、应用内自动更新与故障排查。
+4. **[Relationship with Clash Mini · 与 Clash Mini 的共存互斥关系](Relationship-with-Clash-Mini)** — 「借用与归还」共存互斥机制、1:1 端口映射表与共享服务（`clash_verge_service`）详解。
+5. **[Architecture · 原生技术架构](Architecture)** — Direct2D 自绘控件树、命名管道 IPC、双频 `TCP:53` 自愈探针、1×1 防杀哨兵窗与 `--guardian` 无感重挂机制。
+6. **[Developer Guide · 开发者与发版手册](Developer-Guide)** — 源码编译、`sidecar` 二进制校验、隔离单测与 `scripts/release.ps1` 强制发版流水线。
