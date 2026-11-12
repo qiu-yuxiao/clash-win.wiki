@@ -30,7 +30,7 @@ Get-FileHash .\ClashWin_<version>_x64_portable.zip -Algorithm SHA256
 
 | STEP 1 / 2 · 智能嗅探与一键导入 | STEP 2 / 2 · 并发测速与实测就绪仪表盘 |
 | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/qiu-yuxiao/clash-win/main/docs/assets/screenshot_first_run_step1.png" alt="First-Run Guide Step 1" width="280" /> | <img src="https://raw.githubusercontent.com/qiu-yuxiao/clash-win/main/docs/assets/screenshot_first_run_step2.png" alt="First-Run Guide Step 2" width="280" /> |
+| <img src="https://raw.githubusercontent.com/qiu-yuxiao/clash-win/main/docs/assets/screenshot_first_run_step1.png" alt="First-Run Guide Step 1" width="270" /> | <img src="https://raw.githubusercontent.com/qiu-yuxiao/clash-win/main/docs/assets/screenshot_first_run_step2.png" alt="First-Run Guide Step 2" width="270" /> |
 
 ### 第一步（STEP 1 / 2）：`🎉 欢迎使用 Clash Win` —— 剪贴板智能嗅探与一键导入
 * **剪贴板自动嗅探横幅**：向导打开瞬间会自动检测系统剪贴板。若您已提前复制好机场订阅地址（`http://` / `https://` / `clash://`）或单节点链接（支持 VLESS、Hysteria2、Trojan、VMess、SS、WireGuard、Tuic 等 19 种主流协议），界面会直接亮起绿色虚线提示条 **`✨ 检测到剪贴板中有订阅链接，点击填入或按 Enter 直接导入`** —— 无需手动粘贴，直接敲击回车即可一步完成导入！
