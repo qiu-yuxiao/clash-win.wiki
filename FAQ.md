@@ -8,7 +8,7 @@
 
 ### Q2：Clash Win 是 Clash Mini 的官方替代品吗？
 **答：不是替代品，而是同作者打造的纯原生姊妹克隆项目。**
-Clash Mini 保持其独立的 `3.x` 演进路线；Clash Win 采用纯 AI 生成的现代 C++20 + Win32 + Direct2D 架构，以 `0.x` 独立版本号演进（当前 `v0.2.9`，已 1:1 同步至 Clash Mini `v3.2.5`），专为追求极致原生性能、零 WebView2 依赖的 Windows 用户打造。
+Clash Mini 保持其独立的 `3.x` 演进路线；Clash Win 采用纯 AI 生成的现代 C++20 + Win32 + Direct2D 架构，以 `0.x` 独立版本号演进（当前 `v0.2.10`，已 1:1 同步至 Clash Mini `v3.2.5`），专为追求极致原生性能、零 WebView2 依赖的 Windows 用户打造。
 
 ---
 
@@ -51,4 +51,4 @@ Clash Mini 保持其独立的 `3.x` 演进路线；Clash Win 采用纯 AI 生成
 ### Q9：Clash Win 支持哪 13 种语言？是否支持视障用户的声音读屏软件（讲述人 / NVDA）？
 **答：**
 * **13 种界面语言（100% 支持）**：完整内置 `简体中文`、`繁體中文`、`English`、`日本語`、`한국어`、`Русский`、`Deutsch`、`Español`、`Bahasa Indonesia`、`Türkçe`、`فارسی`（波斯语）、`العربية`（阿拉伯语）、`Татарча`（鞑靼语）共 13 套语言包（840+ 词条），支持安装器/系统语言自动识别，也可在放大窗口（高度 `≥ 831 DIP`）后通过设置抽屉左下角 **`[Language]`** 菜单免重启即时热切换。
-* **无障碍声音读屏（当前差异说明）**：Clash Mini 基于 WebView2（Chromium），其 HTML `aria-label` 等语义属性可由浏览器内核自动暴露给 **Windows 讲述人（Narrator）**、**NVDA** 等外部读屏工具进行语音朗读；而 Clash Win 采用零浏览器引擎的纯 Direct2D 单画布自绘架构，虽保留了 13 语种 `a11y.*` 悬停提示文案、WCAG 高对比度色板与键盘快捷键，但暂未实现 C++ 层的 Windows `UI Automation (UIA)` 无障碍桥接接口，因此读屏软件目前无法逐项朗读画布内的自绘按钮与节点。需要依赖声音读屏辅助的用户现阶段建议优先使用 Clash Mini。
+* **无障碍声音读屏（100% 原生支持）**：自 `v0.2.10` 起，Clash Win 在零 WebView2 的纯 Direct2D 自绘架构上完整实现了原生 **Windows UI Automation (`WM_GETOBJECT` / `IRawElementProvider*`)** 读屏桥接，全面支持 **Windows 讲述人（Narrator，快捷键 `Win + Ctrl + Enter`）**、**NVDA**、**JAWS** 等主流读屏软件对全界面按钮、开关、双因子滑块、输入框、代理节点列表（自动聚合节点名、协议、延迟、当前激活状态及序号/总数）、两步式新手向导与顶部实时通知条进行 13 国语言语音朗读、模态焦点隔离及 `Tab` / `Shift + Tab` / `Space` 全键盘无障碍操控。

@@ -12,8 +12,9 @@ Clash Win 使用纯现代 C++20 模块化静态库架构，在不依赖任何浏
 │  TitleBar · QuickBar · NodeList (1/3-col virtualized) · TrafficPane  │
 │  SettingsDrawer (4 cards + skin bar) · ConnectionsPanel · Modals     │
 ├──────────────────────────────────────────────────────────────────────┤
-│  Retained Widget & Theme Engine (clashwin_ui + clashwin_i18n)        │
+│  Retained Widget, Theme & UIA Engine (clashwin_ui + clashwin_i18n)   │
 │  Direct2D 1.1 / DirectWrite / WIC · 6 Skins × Dual-Factor Palettes   │
+│  Native Win32 UI Automation (WM_GETOBJECT / IRawElementProvider*)    │
 │  Per-Monitor v2 DPI · Independent Layered WS_EX_NOACTIVATE Tooltips  │
 ├──────────────────────────────────────────────────────────────────────┤
 │  Win32 Host & Process Guardian (clashwin_app + clashwin_system)      │
@@ -40,6 +41,8 @@ Clash Win 使用纯现代 C++20 模块化静态库架构，在不依赖任何浏
 
 * **零浏览器引擎与离屏像素级可测性**：
   整套 UI 基于自研保留模式（Retained-Mode）Widget 树与 Direct2D 硬件加速绘制，同时支持 WIC 离屏软件位图渲染（`D2dRenderTarget::create_offscreen`），使布局几何、六套主题配色与文本排版均可直接在无头单元测试中进行像素级断言。
+* **纯自绘控件树原生 UI Automation 无障碍桥接**：
+  通过 `UiaWindowBridge`（`WM_GETOBJECT` + `IRawElementProviderSimple` / `Fragment` / `FragmentRoot` 及 `Invoke`、`Toggle`、`Value`、`RangeValue`、`SelectionItem`、`ExpandCollapse` 六大控制模式）将保留模式 Widget 树与复合控件虚拟子项直接映射为标准 Windows UIA 树，配合 `UiaRaiseNotificationEvent` 实时通知播报、模态作用域裁剪与生命周期断连守卫，在不引入任何 DOM/WebView 的前提下实现与 Chromium 等级的讲述人/NVDA 13 语种读屏体验。
 * **命名管道全双工通信（Named Pipe HTTP + WebSocket）**：
   客户端与 `win-mihomo.exe`（`v1.19.33`）优先通过 Windows 命名管道 `\\.\pipe\mini-mihomo-win` 承载 REST 控制与 `/traffic`、`/connections`、`/logs`、`/memory` 四路实时 WebSocket 流（附 TCP Controller 自动兜底），连接面板采用 `epochId + sequenceId` 快照/增量状态机与 300 ms 节流渲染。
 * **双频 `TCP:53` 按需降频自愈探针**：

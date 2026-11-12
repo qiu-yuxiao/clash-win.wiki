@@ -8,7 +8,7 @@
 
 * **功能与像素 1:1 对齐（1:1 Parity）**：Clash Win 以 Clash Mini 源码（当前同步锚点 **v3.2.5**）为唯一行为与视觉真源，从窗口几何尺寸、六套主题皮肤、双因子滑块查表公式、13 套语言包，到订阅增强流水线、过滤子集测速择优、双频 `TCP:53` 断流自愈与连接路径控制，全部逐行对齐。
 * **纯原生实现独立（Zero Shared Runtime）**：全仓代码 100% 由 AI 生成、无一行人工手写代码，完全使用现代 C++20 + Win32 + Direct2D / DirectWrite 构建，与 Tauri / Rust / React / WebView2 零代码共享、零浏览器引擎耦合。
-* **独立版本线（Independent Versioning）**：Clash Win 从 `v0.1.0` 起步演进（当前 `v0.2.9`），不跟随 Clash Mini 的 `3.x` 版本号命名。
+* **独立版本线（Independent Versioning）**：Clash Win 从 `v0.1.0` 起步演进（当前 `v0.2.10`），不跟随 Clash Mini 的 `3.x` 版本号命名。
 
 ---
 
