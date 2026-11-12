@@ -45,3 +45,10 @@ Clash Mini 保持其独立的 `3.x` 演进路线；Clash Win 采用纯 AI 生成
 
 ### Q8：需要提前安装 Edge WebView2、.NET 或 VC++ 运行库吗？
 **答：完全不需要。** Clash Win 使用 MSVC 静态运行时（`/MT`）编译，仅调用 Windows 10/11 系统自带的 Win32、Direct2D 与 DirectWrite 系统组件，真正做到单包零外部运行时依赖。
+
+---
+
+### Q9：Clash Win 支持哪 13 种语言？是否支持视障用户的声音读屏软件（讲述人 / NVDA）？
+**答：**
+* **13 种界面语言（100% 支持）**：完整内置 `简体中文`、`繁體中文`、`English`、`日本語`、`한국어`、`Русский`、`Deutsch`、`Español`、`Bahasa Indonesia`、`Türkçe`、`فارسی`（波斯语）、`العربية`（阿拉伯语）、`Татарча`（鞑靼语）共 13 套语言包（840+ 词条），支持安装器/系统语言自动识别，也可在放大窗口（高度 `≥ 831 DIP`）后通过设置抽屉左下角 **`[Language]`** 菜单免重启即时热切换。
+* **无障碍声音读屏（当前差异说明）**：Clash Mini 基于 WebView2（Chromium），其 HTML `aria-label` 等语义属性可由浏览器内核自动暴露给 **Windows 讲述人（Narrator）**、**NVDA** 等外部读屏工具进行语音朗读；而 Clash Win 采用零浏览器引擎的纯 Direct2D 单画布自绘架构，虽保留了 13 语种 `a11y.*` 悬停提示文案、WCAG 高对比度色板与键盘快捷键，但暂未实现 C++ 层的 Windows `UI Automation (UIA)` 无障碍桥接接口，因此读屏软件目前无法逐项朗读画布内的自绘按钮与节点。需要依赖声音读屏辅助的用户现阶段建议优先使用 Clash Mini。
